@@ -1,0 +1,4 @@
+[toolchain]
+# Upstream esp-rs removed xtensa-esp8266-none-elf in Rust 1.81+.
+# Install with: espup install --toolchain-version 1.80.0.0
+channel = "esp"

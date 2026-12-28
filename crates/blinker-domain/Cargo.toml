@@ -1,0 +1,12 @@
+[package]
+name = "blinker-domain"
+version = "0.1.0"
+edition = "2021"
+description = "Portable #![no_std] blink scheduler, button debouncer, and zero-allocation HTTP hotspot control panel for ESP8266 and ESP32"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "blinker_domain"
+crate-type = ["rlib"]
+
+[dependencies]

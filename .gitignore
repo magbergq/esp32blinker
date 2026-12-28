@@ -1,0 +1,37 @@
+# Rust / Cargo (root workspace and excluded BSP crates)
+target/
+**/*.rs.bk
+*.pdb
+
+# PlatformIO (esp8266-softap-host)
+.pio/
+.pioenvs/
+.piolibdeps/
+.clang_complete
+.gcc-flags.json
+compile_commands.json
+
+# Embedded firmware / Espressif build artifacts
+.embuild/
+*.bin
+*.elf
+*.hex
+*.map
+
+# Local environment & secrets
+.env
+.env.local
+
+# IDE / Editor files (including PlatformIO-generated .vscode files)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS / OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db

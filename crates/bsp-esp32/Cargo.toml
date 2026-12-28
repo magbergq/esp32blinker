@@ -1,0 +1,37 @@
+[package]
+name = "bsp-esp32"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Pure-Rust ESP32 Board Support Package with esp-hal, esp-wifi SoftAP, and blinker-domain"
+
+[[bin]]
+name = "bsp-esp32"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+blinker-domain = { path = "../blinker-domain" }
+embassy-executor = "0.7.0"
+embassy-net = { version = "0.6.0", features = ["tcp", "proto-ipv4", "medium-ethernet"] }
+embassy-time = "0.4.0"
+esp-alloc = "0.6.0"
+esp-backtrace = { version = "0.15.0", features = ["esp32", "exception-handler", "panic-handler", "println"] }
+esp-hal = { version = "1.0.0-beta.0", features = ["esp32"] }
+esp-hal-embassy = { version = "0.6.0", features = ["esp32"] }
+esp-println = { version = "0.13.0", features = ["esp32", "log"] }
+esp-wifi = { version = "0.12.0", features = ["esp32", "wifi"] }
+static_cell = "2.1.0"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false

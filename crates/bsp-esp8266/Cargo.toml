@@ -1,0 +1,32 @@
+[package]
+name = "bsp-esp8266"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Board support package and firmware entry point for WeMos / NodeMCU ESP8266"
+
+[[bin]]
+name = "bsp-esp8266"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+blinker-domain = { path = "../blinker-domain" }
+embedded-hal = "0.2.7"
+esp8266-hal = "0.5.1"
+nb = "1.1.0"
+panic-halt = "0.2.0"
+xtensa-lx-rt = { version = "0.12", features = ["esp8266"] }
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false

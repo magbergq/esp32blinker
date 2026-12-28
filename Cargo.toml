@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/blinker-domain",
+    "crates/host-preview",
+]
+# Cross-compiled bare-metal BSP crates require custom target triples (`xtensa-esp8266-none-elf`
+# and `xtensa-esp32-none-elf`) with `build-std = ["core"]` in their local `.cargo/config.toml`.
+exclude = [
+    "crates/bsp-esp8266",
+    "crates/bsp-esp32",
+]
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"

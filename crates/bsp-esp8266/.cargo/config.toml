@@ -1,0 +1,13 @@
+[target.xtensa-esp8266-none-elf]
+# Requires espflash / cargo-espflash v2.1.0 (ESP8266 support removed in v3.0+)
+runner = "espflash flash --monitor"
+
+[build]
+target = "xtensa-esp8266-none-elf"
+rustflags = [
+  "-C", "link-arg=-nostartfiles",
+  "-C", "link-arg=-Wl,-Tlink.x",
+]
+
+[unstable]
+build-std = ["core"]
